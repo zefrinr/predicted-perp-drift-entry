@@ -44,9 +44,9 @@ CFG = {
     "deadline": float(os.environ.get("PERP_DEADLINE", "0")),
     "cycle_s": int(os.environ.get("PERP_CYCLE_S", "1800")),
     "target_frac": float(os.environ.get("PERP_TARGET_FRAC", "0.10")),
-    "slice_frac": float(os.environ.get("PERP_SLICE_FRAC", "0.02")),
+    "slice_frac": float(os.environ.get("PERP_SLICE_FRAC", "0.01")),
     "baseline_frac": float(os.environ.get("PERP_BASELINE_FRAC", "0.05")),
-    "band_frac": float(os.environ.get("PERP_BAND_FRAC", "0.015")),
+    "band_frac": float(os.environ.get("PERP_BAND_FRAC", "0.006")),
     "mom_threshold": float(os.environ.get("PERP_MOM_THRESHOLD", "0.01")),
     "max_gross_frac": float(os.environ.get("PERP_MAX_GROSS_FRAC", "0.30")),
     "dd_guard": float(os.environ.get("PERP_DD_GUARD", "0.03")),
@@ -134,7 +134,18 @@ def positions(key):
     return out
 
 
+QTY_STEP = {  # venue quantity increments per contract
+    "BTC-PERP.HYPERLIQUID": 0.00001,
+    "ETH-PERP.HYPERLIQUID": 0.0001,
+    "SOL-PERP.HYPERLIQUID": 0.01,
+}
+
+
 def place(key, state, symbol, side, qty):
+    step = QTY_STEP.get(symbol, 0.0001)
+    qty = int(qty / step) * step  # floor to the venue increment
+    if qty <= 0:
+        raise ValueError(f"qty below increment for {symbol}")
     state["counter"] += 1
     n = state["counter"]
     tag = f"mf1.{CFG['commit8']}.{n}" if CFG["commit8"] else f"perp-{n}"

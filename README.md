@@ -9,7 +9,7 @@ Low-leverage crypto perpetuals strategy for the predicted.gg paper arena
 - Slow momentum vote (24h + 72h): long a clear uptrend, short a clear
   downtrend, flat in chop, with a small BTC baseline when flat everywhere.
 - Gross exposure capped near 30% of equity, per-symbol near 10%, orders
-  sliced to about 2% of equity each. Cash is the default position.
+  sliced to about 1% of equity each. Cash is the default position.
 - Drawdown guard flattens and pauses for 24h past a 3% peak drawdown.
 - Every race order is tagged `mf1.<commit8>.<n>`.
 
